@@ -72,7 +72,7 @@ const getOutputDeviceDiscoveryPayload = (
         color_temp_kelvin: true,
         min_kelvin: device.colorTempSettings.minTemperatureLimit,
         max_kelvin: device.colorTempSettings.maxTemperatureLimit,
-        supported_color_modes: ['color_temp'],
+        supported_color_modes: ['color_temp_kelvin'],
       }
     : {}),
 });
@@ -483,8 +483,8 @@ class MqttClient extends EventEmitter {
           payload = {
             state: getMqttStateString(data.state),
             brightness: data.brightness,
-            color_mode: 'color_temp',
-            color_temp: data.color,
+            color_mode: 'color_temp_kelvin',
+            color_temp_kelvin: data.color,
           };
         } else {
           payload = {
